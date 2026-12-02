@@ -6,9 +6,13 @@ This project uses Semantic Versioning for the project itself. The project versio
 
 ## Unreleased
 
-### Added
+## 0.2.0 - 2026-12-02
 
 ### Changed
+
+- Migrated the supported PowerShell baseline to 7.6 LTS, the Dev Container to
+  the digest-pinned .NET 10 Ubuntu 24.04 SDK image, and CI to Ubuntu 24.04.
+
 - Synced the downstream guidance baseline to template 0.15.0, including repo checks, README workflow assets, runtime-policy support files, and repo-local skills.
 - Realigned the root README to the standardized downstream skeleton while preserving the script's operational, ConfigMgr-focused, and deployment-specific documentation.
 - Aligned the downstream Dev Container, CI workflow, and generated environment-setup guidance to the synced runtime policy baseline.

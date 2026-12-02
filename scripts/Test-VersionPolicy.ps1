@@ -144,6 +144,7 @@ function Test-PolicyRegexValue {
 }
 
 Test-PolicyRegexValue -RelativePath '.devcontainer/Dockerfile' -Pattern '^FROM\s+(?<Value>\S+)\s*$' -ExpectedValue $policy.runtime.dockerImage -Description 'Dev container base image'
+Test-PolicyRegexValue -RelativePath '.devcontainer/Dockerfile' -Pattern '^ARG\s+POWERSHELL_VERSION=(?<Value>\S+)\s*$' -ExpectedValue $policy.runtime.powershellVersion -Description 'Dev container PowerShell version'
 Test-PolicyRegexValue -RelativePath '.devcontainer/Dockerfile' -Pattern '^ARG\s+PESTER_VERSION=(?<Value>\S+)\s*$' -ExpectedValue $policy.tooling.pesterVersion -Description 'Dev container Pester version'
 Test-PolicyRegexValue -RelativePath '.devcontainer/Dockerfile' -Pattern '^ARG\s+PSSCRIPTANALYZER_VERSION=(?<Value>\S+)\s*$' -ExpectedValue $policy.tooling.psScriptAnalyzerVersion -Description 'Dev container PSScriptAnalyzer version'
 Test-PolicyRegexValue -RelativePath '.devcontainer/Dockerfile' -Pattern '^ARG\s+PSREADLINE_VERSION=(?<Value>\S+)\s*$' -ExpectedValue $policy.tooling.psReadLineVersion -Description 'Dev container PSReadLine version'
@@ -151,6 +152,7 @@ Test-PolicyText -RelativePath '.devcontainer/Dockerfile' -ExpectedText ('PowerSh
 Test-PolicyText -RelativePath '.devcontainer/devcontainer.json' -ExpectedText ('PowerShell {0} Template' -f $policy.runtime.powershellVersion) -Description 'Dev container display name'
 
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*runs-on:\s+(?<Value>\S+)\s*$' -ExpectedValue $policy.githubActions.runnerImage -Description 'GitHub Actions runner image'
+Test-PolicyText -RelativePath '.github/workflows/ci.yml' -ExpectedText ('Expected PowerShell {0}' -f $policy.runtime.powershellVersionLabel) -Description 'CI workflow PowerShell version assertion'
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*Install-Module\s+Pester\s+.*?-RequiredVersion\s+(?<Value>\S+)\s*$' -ExpectedValue $policy.tooling.pesterVersion -Description 'CI Pester version'
 Test-PolicyRegexValue -RelativePath '.github/workflows/ci.yml' -Pattern '^\s*Install-Module\s+PSScriptAnalyzer\s+.*?-RequiredVersion\s+(?<Value>\S+)\s*$' -ExpectedValue $policy.tooling.psScriptAnalyzerVersion -Description 'CI PSScriptAnalyzer version'
 
