@@ -3,7 +3,7 @@
 [![CI](https://github.com/david-r-cushman/powershell-driver-management/actions/workflows/pester.yml/badge.svg?branch=main)](https://github.com/david-r-cushman/powershell-driver-management/actions/workflows/pester.yml)
 
 <!-- BEGIN generated:readme-powershell-badge -->
-![PowerShell 7.4](https://img.shields.io/badge/PowerShell-7.4-blue)
+![PowerShell 7.6](https://img.shields.io/badge/PowerShell-7.6-blue)
 <!-- END generated:readme-powershell-badge -->
 ![Template Version](https://img.shields.io/badge/template-0.15.0-blue)
 
@@ -14,7 +14,7 @@ The script is designed to remain true to its original operational use case: depl
 It grew out of a Windows 7 to Windows 10 in-place upgrade effort where legacy display drivers repeatedly blocked the upgrade path. The practical problem was not just removing a display device. It was reliably removing the associated driver package without needing to know the environment-specific `oem*.inf` name ahead of time.
 
 <!-- BEGIN generated:readme-runtime-focus -->
-- PowerShell 7.4 development
+- PowerShell 7.6 development
 <!-- END generated:readme-runtime-focus -->
 
 Quick navigation:
@@ -33,7 +33,7 @@ A reviewer should pay attention first to the script's practical lineage, its dep
 ## Engineering Principles in Practice
 
 <!-- BEGIN generated:readme-runtime-philosophy -->
-- **Deterministic Base Runtime:** The development container is built from a pinned PowerShell 7.4 on Ubuntu 22.04 base image to reduce environmental drift
+- **Deterministic Base Runtime:** The development container is built from a pinned .NET SDK image that provides PowerShell 7.6 on Ubuntu 24.04 to reduce environmental drift
 <!-- END generated:readme-runtime-philosophy -->
 - **ConfigMgr-Compatible Delivery Shape:** The repository preserves a single-script artifact that can still be imported and executed through ConfigMgr Scripts without forcing an artificial package-first redesign
 - **Practical Tool Selection:** `devcon.exe` is used because the problem is hardware-ID-driven driver removal, not merely uninstalling a known `oem*.inf` package by name
@@ -54,7 +54,7 @@ For the deeper operating model behind that approach, see [`docs/powershell-ai-op
 ## Runtime And Environment
 
 <!-- BEGIN generated:readme-runtime-stack -->
-- **Runtime:** PowerShell 7.4.x (LTS) on Ubuntu 22.04
+- **Runtime:** PowerShell 7.6.x (LTS) on Ubuntu 24.04
 <!-- END generated:readme-runtime-stack -->
 - **Execution Target:** The real operational target is Windows because the script removes Windows display driver packages through `devcon.exe`
 - **Deployment Shape:** The deployable artifact remains a single `.ps1` file suitable for ConfigMgr Scripts deployment
@@ -99,7 +99,7 @@ Use `.codex/skills/downstream-guidance-sync/SKILL.md` with `scripts/Invoke-Templ
 
 ## Prerequisites And Setup
 
-- Install PowerShell 7.4 or use the repository Dev Container / Codespace baseline for development work.
+- Install PowerShell 7.6 LTS or use the repository Dev Container / Codespace baseline for development work.
 - Run the script in an elevated context when executing it for real driver removal.
 - Ensure `devcon.exe` is present in the same directory as the deployable script before runtime use.
 - Use `-WhatIf` first when validating intended behavior before actual removal.
